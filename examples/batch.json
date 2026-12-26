@@ -1,0 +1,32 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "scenarios": [
+        {
+          "id": "positive",
+          "initial_error": 2
+        },
+        {
+          "id": "negative",
+          "initial_error": -2
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "scenarios": [
+        {
+          "id": "positive",
+          "initial_error": 2
+        },
+        {
+          "id": "negative",
+          "initial_error": -2
+        }
+      ]
+    }
+  }
+]
