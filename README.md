@@ -8,20 +8,27 @@ Lane tracking can be explored using the response of a simple control loop to ini
 
 The lane controller advances a bounded steering command through a simplified heading and lateral error model. The scenario measures error and steering saturation. A separate metrics report reruns demonstration initial errors and calculates maximum absolute deviation, RMS error and the final residual.
 
+### Synthetic lane control and error evaluation
+
+The lane controller runs a simplified feedback loop. The scenario and independent metrics summarize its synthetic tracking traces, not a road-ready autonomous-driving system.
+
 ```mermaid
 flowchart TD
-    A["Synthetic lane deviations"]
-    B["Simulate feedback steering"]
-    C["Measure tracking error"]
-    D["Controller comparison report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Initial lateral error and heading"] --> B["Initialize discrete simulation"]
+    B --> C["Compute feedback steering command"]
+    C --> D["Limit steering to configured range"]
+    D --> E["Advance heading and lateral error"]
+    E --> F["Append trace sample"]
+    F --> G{"Simulation steps remain?"}
+    G -->|Yes| C
+    G -->|No| H["Calculate absolute error sequence"]
+    H --> I["Calculate RMS and maximum error"]
+    H --> J["Read final residual"]
+    F --> K["Count saturated steering in primary report"]
+    I --> L["Scenario comparison"]
+    J --> L
+    K --> L
 ```
-
-The two branches use the same input. `controller_metrics.py` contributes its own findings to the report assembled by `driving_simulation.py`, so the results can be inspected side by side.
 
 ## Getting started
 
